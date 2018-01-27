@@ -1,4 +1,2 @@
-# Tychus wiki.
-
 ## Examples:
 
