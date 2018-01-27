@@ -1,4 +1,3 @@
-## Go Example
 ### Config
 In the `.tychus.yml` config, make sure `enabled` is set to `true`. Add `.go` and other file types that you would like to trigger an application reload to the `extensions` list.
 
