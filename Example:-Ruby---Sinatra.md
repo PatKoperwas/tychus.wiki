@@ -43,14 +43,14 @@ tychus run ruby myapp.rb
 
 If you want to pass flags to `sinatra` (like `-e` for env) there are a few ways to do it. 
 
-```
-# Using --with
+```go
+// Using --with
 tychus run ruby myapp.rb --with="-e development"
 
-# Using -w (short for --with)
+// Using -w (short for --with)
 tychus run ruby myapp.rb -w "-e development"
 
-# Or just put the entire command in quotes (option parsing is hard)
+// Or just put the entire command in quotes (option parsing is hard)
 tychus run "ruby myapp.rb -e development -q"
 ```
 
