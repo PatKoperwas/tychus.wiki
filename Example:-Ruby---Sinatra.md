@@ -1,4 +1,3 @@
-## Sinatra Example
 ### Config
 In the `.tychus.yml` config, switch `enabled` to false (there's no build step in Ruby). Add the `.rb` and `.erb` extensions to watch for changes. (If you are using HAML or some other templating language, add those extensions). App Port is the port of your application (Sinatra defaults to 4567). However, if you set `PORT` then `tychus` will pick that up and overwrite what is in the config (see example below).
 
