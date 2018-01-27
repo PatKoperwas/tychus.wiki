@@ -38,20 +38,34 @@ end
 Because there is no build step, `tychus` will execute whatever comes after `tychus run` whenever a filesystem change occurs. When `myapp.rb` is saved, the current server process is shutdown and a new process is spawned.
 
 ```
-tychus run bundle exec ruby myapp.rb
+tychus run ruby myapp.rb
 ```
 
 If you want to pass flags to `sinatra` (like `-e` for env) there are a few ways to do it. 
 
 ```
 # Using --with
-tychus run bundle exec ruby myapp.rb --with="-e development"
+tychus run ruby myapp.rb --with="-e development"
 
 # Using -w (short for --with)
-tychus run bundle exec ruby myapp.rb -w "-e development"
+tychus run ruby myapp.rb -w "-e development"
 
 # Or just put the entire command in quotes (option parsing is hard)
-tychus run "bundle exec ruby myapp.rb -e development -q"
+tychus run "ruby myapp.rb -e development -q"
+```
+
+As mentioned above, you can set `PORT` and tychus will pick up that change (so you don't need to modify your config).
+
+```
+$ PORT=3005 tychus run ruby myapp.rb
+
+[tychus] Starting: build [disabled], proxy [enabled]
+[tychus] Proxing requests on port 4000 to 3005
+...
+== Sinatra (v2.0.0) has taken the stage on 3005 for development with backup from WEBrick
+[2018-01-27 09:28:29] INFO  WEBrick::HTTPServer#start: pid=86075 port=3005
+
+
 ```
 
 ### Making Requests
@@ -66,5 +80,10 @@ tychus run "bundle exec ruby myapp.rb -e development -q"
 
 Notice the line: `[tychus] Proxing requests on port 4000 to 4567`. Tychus is running as a proxy on port 4000, and forwarding those requests to the `sinatra` server running on 4567. In your browser you can visit `http://localhost:4000` and the page should print out `Hello World`
 
+### Using with [Foreman](https://github.com/ddollar/foreman) or other Procfile managers
+As mentioned above, tools like `foreman` that automatically set the `PORT` for you work just fine. Here's an example Procefile:
 
 ```
+web: tychus run ruby myapp.rb
+```
+
