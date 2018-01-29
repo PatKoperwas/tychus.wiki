@@ -91,6 +91,6 @@ tychus run "arg another-arg -e development -q --extra-option=5"
 If your program fails to compile, the error is outputted to `stdout`. If you are running the proxy, it will also show up there.
 
 ```
-$ curl localhost:4002/tychus
+$ curl localhost:4000/tychus
 ./main.go:14:2: syntax error: non-declaration statement outside function body
 ```
