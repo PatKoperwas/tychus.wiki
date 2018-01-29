@@ -71,7 +71,7 @@ func main() {
 }
 ```
 
-Now if we run `tychus run`, we get an error! We need to pass `server` as the first argument to the server to start.
+Now if we just run `tychus run`, we get an error! We need to pass `server` as the first argument.
 
 ```go
 tychus run server
