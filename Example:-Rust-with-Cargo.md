@@ -58,3 +58,21 @@ $ tychus run cargo run
 ```
 
 Notice the line: [tychus] Proxing requests on port 4000 to 3000. Tychus is running as a proxy on port 4000, and forwarding those requests to the go server running on 3000. In your browser you can visit http://localhost:4000 and the page should print out `Hello World from Tychus!`
+
+### Build failures:
+If your program fails to compile, the error is outputted to `stdout`. If you are running the proxy, it will also show up there.
+
+```
+$ curl http://localhost:4000
+
+   Compiling httptest v0.1.0 (file:///.../rust/hello)
+error: unexpected close delimiter: `}`
+  --> src/main.rs:12:1
+   |
+12 | }
+   | ^
+
+error: Could not compile `hello`.
+
+To learn more, run the command again with --verbose.
+```
